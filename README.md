@@ -10,12 +10,14 @@ onto the cartographer's map, brass keys open locked doors, compass pulses
 chalk the next true turns in teal, and every wrong turn burns lantern oil
 that orange flasks refill. Reach the glowing green EXIT on each page; every
 run is timed and step-counted, and pages grow larger, loopier and more
-locked as the atlas goes on. Play with arrow keys / WASD or click any
-corridor to walk there. Static files only, no network, procedural WebAudio.
+locked as the atlas goes on. Play with arrow keys / WASD, or click a corridor you
+have already charted to walk back along it. Static files only, no network,
+procedural WebAudio.
 
 ## How to play
 
-- **Move:** arrow keys / WASD, or click any corridor to walk a chalked route there.
+- **Move:** arrow keys / WASD, or click an already-charted corridor to walk a
+  chalked route there (clicks into unexplored dark are refused — explore first).
 - **C** compass pulse (limited charges) reveals the next true turns in teal;
   **B** toggles the chalk trail, **R** restarts the page, **M** mutes.
 - Brass keys open locked doors, orange flasks refill lantern oil, and dead

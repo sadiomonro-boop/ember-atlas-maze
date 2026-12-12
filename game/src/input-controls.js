@@ -1,5 +1,7 @@
-// Keyboard and mouse: arrows/WASD step at once, a click on any corridor
-// plans a route there and walks it. Held keys keep a steady stride.
+// Keyboard and mouse: arrows/WASD step at once, a click on a charted
+// (already explored) corridor plans a route there and walks it — clicks
+// into the uncharted dark are refused, so wrong turns still cost oil.
+// Held keys keep a steady stride.
 import { cellAtPixel } from "./maze-renderer.js";
 import { routeBetween } from "./path-finder.js";
 import { blockedDoorSet } from "./game-state.js";
@@ -49,11 +51,23 @@ export function attachInput(canvas, game, actions) {
     const py = (event.clientY - rect.top) * (canvas.height / rect.height);
     const target = cellAtPixel(game, px, py);
     if (!target) return;
+    // Only charted ground can be clicked: an unexplored target (the EXIT
+    // included) is refused outright, and the route itself may only pass
+    // through explored cells. Locked doors still need a brass key —
+    // without one they stay blocked, exactly as before.
+    if (!game.explored.has(target.x + "," + target.y)) {
+      game.message = "That part of the atlas is still blank — explore it first.";
+      game.messageUntil = performance.now() + 2000;
+      return;
+    }
     const blocked = game.keysHeld > 0 ? null : blockedDoorSet(game);
-    const route = routeBetween(game.maze, game.player, target, blocked);
+    const route = routeBetween(game.maze, game.player, target, blocked, game.explored);
     if (route && route.length > 1) {
       game.walkQueue = route.slice(1);
       actions.planned(route.length - 1);
+    } else if (!route) {
+      game.message = "No charted route there yet — explore the way first.";
+      game.messageUntil = performance.now() + 2000;
     }
   });
 

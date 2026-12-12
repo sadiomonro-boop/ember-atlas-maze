@@ -2,7 +2,10 @@
 // question the game asks: farthest exit, solution path, click-to-move.
 import { cellIndex, openNeighbours } from "./maze-generator.js";
 
-export function routeBetween(maze, from, to, blocked) {
+// `allowed`, when given, is a Set of "x,y" cells the route may enter —
+// click-to-move passes the explored set so a route can never shortcut
+// through uncharted corridors. Solver/compass calls omit it (full maze).
+export function routeBetween(maze, from, to, blocked, allowed) {
   const { cols, rows, cells } = maze;
   const startKey = cellIndex(cols, from.x, from.y);
   const goalKey = cellIndex(cols, to.x, to.y);
@@ -14,6 +17,7 @@ export function routeBetween(maze, from, to, blocked) {
     for (const step of openNeighbours(cells, cols, rows, here.x, here.y)) {
       const key = cellIndex(cols, step.x, step.y);
       if (cameFrom.has(key)) continue;
+      if (allowed && !allowed.has(step.x + "," + step.y)) continue;
       if (blocked && blocked.has(step.x + "," + step.y) && key !== goalKey) continue;
       cameFrom.set(key, cellIndex(cols, here.x, here.y));
       if (key === goalKey) {
